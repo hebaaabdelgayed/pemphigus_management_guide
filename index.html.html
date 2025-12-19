@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemphigus Management Guide - EADV 2020</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 3px solid #e9ecef;
+            overflow-x: auto;
+        }
+
+        .nav-tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #6c757d;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            min-width: fit-content;
+        }
+
+        .nav-tab:hover {
+            background: #e9ecef;
+            color: #495057;
+        }
+
+        .nav-tab.active {
+            background: #007bff;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .content {
+            padding: 0;
+            min-height: 600px;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 30px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 8px;
+        }
+
+        .severity-box {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border-left: 5px solid;
+        }
+
+        .mild {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        .moderate {
+            background: #fff3cd;
+            border-color: #ffc107;
+            color: #856404;
+        }
+
+        .severe {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .algorithm-box {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .treatment-step {
+            background: linear-gradient(90deg, #007bff, #0056b3);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            margin: 8px 0;
+            font-weight: 600;
+        }
+
+        .alternative-step {
+            background: linear-gradient(90deg, #6c757d, #495057);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 20px;
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+
+        .diagnostic-criteria {
+            background: #e3f2fd;
+            border: 2px solid #2196f3;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .monitoring-schedule {
+            background: #f3e5f5;
+            border: 2px solid #9c27b0;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .dosage-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .dosage-table th {
+            background: #007bff;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .dosage-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .dosage-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .dosage-table tr:hover {
+            background: #e3f2fd;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .warning-icon {
+            font-size: 1.5rem;
+            margin-right: 10px;
+            color: #856404;
+        }
+
+        .flow-chart {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .flow-step {
+            background: white;
+            border: 2px solid #007bff;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px;
+            display: inline-block;
+            min-width: 200px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .flow-arrow {
+            font-size: 1.5rem;
+            color: #007bff;
+            margin: 10px;
+        }
+
+        .key-points {
+            background: linear-gradient(145deg, #e8f5e8 0%, #f0f8f0 100%);
+            border: 2px solid #28a745;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .key-points h4 {
+            color: #155724;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .key-points ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .key-points li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .key-points li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .section-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .nav-tab {
+                flex: 1;
+                min-width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Pemphigus Management Guide</h1>
+            <p>Updated EADV Guidelines 2020 - Comprehensive Clinical Reference</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('overview')">Overview</button>
+            <button class="nav-tab" onclick="showTab('diagnosis')">Diagnosis</button>
+            <button class="nav-tab" onclick="showTab('severity')">Severity Assessment</button>
+            <button class="nav-tab" onclick="showTab('treatment')">Treatment Algorithms</button>
+            <button class="nav-tab" onclick="showTab('medications')">Medications</button>
+            <button class="nav-tab" onclick="showTab('monitoring')">Monitoring</button>
+            <button class="nav-tab" onclick="showTab('support')">Supportive Care</button>
+        </div>
+
+        <div class="content">
+            <!-- Overview Tab -->
+            <div id="overview" class="tab-content active">
+                <div class="section-grid">
+                    <div class="card">
+                        <h3>Disease Overview</h3>
+                        <p><strong>Pemphigus</strong> encompasses life-threatening autoimmune bullous diseases characterized by flaccid blisters and erosions of mucous membranes and/or skin.</p>
+                        <br>
+                        <p><strong>Pathophysiology:</strong> IgG autoantibodies against desmosomal adhesion proteins (desmoglein 1 and/or 3) on keratinocyte cell surface.</p>
+                        <br>
+                        <p><strong>Incidence:</strong> ~2 new patients per million inhabitants per year in Central Europe</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Clinical Variants</h3>
+                        <div class="severity-box mild">
+                            <strong>Pemphigus Vulgaris (PV)</strong><br>
+                            • Usually begins with oral mucosal lesions<br>
+                            • Painful, persistent erosions<br>
+                            • Later cutaneous involvement possible
+                        </div>
+                        <div class="severity-box moderate">
+                            <strong>Pemphigus Foliaceus (PF)</strong><br>
+                            • Cutaneous involvement only<br>
+                            • Seborrhoeic areas (chest, face, scalp)<br>
+                            • No mucosal involvement
+                        </div>
+                        <div class="severity-box severe">
+                            <strong>Paraneoplastic Pemphigus (PNP)</strong><br>
+                            • Associated with malignancy<br>
+                            • Severe mucosal involvement<br>
+                            • Polymorphic skin lesions
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Key Treatment Updates</h3>
+                        <div class="key-points">
+                            <h4>Major Changes in 2020 Guidelines:</h4>
+                            <ul>
+                                <li>Rituximab now approved as first-line treatment for moderate and severe PV in Europe and USA</li>
+                                <li>89% complete remission with rituximab vs 34% with prednisone alone</li>
+                                <li>Prednisone can be stopped after 6 months in ~70% of rituximab-treated patients</li>
+                                <li>Twofold decrease in severe treatment side-effects</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diagnosis Tab -->
+            <div id="diagnosis" class="tab-content">
+                <div class="diagnostic-criteria">
+                    <h3>Diagnostic Criteria (All 4 Required)</h3>
+                    <div class="flow-chart">
+                        <div class="flow-step">
+                            <strong>1. Clinical Presentation</strong><br>
+                            Compatible clinical picture
+                        </div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-step">
+                            <strong>2. Histopathology</strong><br>
+                            Intraepidermal acantholysis
+                        </div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-step">
+                            <strong>3. Direct Immunofluorescence</strong><br>
+                            IgG and/or C3 deposits on keratinocyte surface
+                        </div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-step">
+                            <strong>4. Serology</strong><br>
+                            Anti-Dsg1/3 antibodies (ELISA/IIF)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-grid">
+                    <div class="card">
+                        <h3>Required Investigations</h3>
+                        <table class="dosage-table">
+                            <thead>
+                                <tr>
+                                    <th>Investigation</th>
+                                    <th>Purpose</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Lesional biopsy</td>
+                                    <td>Histopathology - acantholysis</td>
+                                </tr>
+                                <tr>
+                                    <td>Perilesional biopsy</td>
+                                    <td>Direct immunofluorescence</td>
+                                </tr>
+                                <tr>
+                                    <td>Serum ELISA</td>
+                                    <td>Anti-Dsg1 and anti-Dsg3 IgG</td>
+                                </tr>
+                                <tr>
+                                    <td>IIF microscopy</td>
+                                    <td>Monkey oesophagus or Dsg-expressing cells</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="card">
+                        <h3>Pre-Treatment Workup</h3>
+                        <div class="algorithm-box">
+                            <strong>Mandatory Tests:</strong><br>
+                            • Complete blood count<br>
+                            • Creatinine, electrolytes<br>
+                            • Liver function tests<br>
+                            • Fasting glucose<br>
+                            • Hepatitis B, C, HIV<br>
+                            • TPMT activity (if azathioprine planned)<br>
+                            • G6PD activity (if dapsone planned)<br>
+                            • Ocular examination
+                        </div>
+                        <div class="algorithm-box">
+                            <strong>Consider:</strong><br>
+                            • Chest X-ray (TB risk)<br>
+                            • QuantiFERON/PPD (TB risk)<br>
+                            • Osteodensitometry<br>
+                            • β-HCG (women of childbearing age)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Severity Assessment Tab -->
+            <div id="severity" class="tab-content">
+                <div class="section-grid">
+                    <div class="card">
+                        <h3>Disease Severity Classification</h3>
+                        <div class="severity-box mild">
+                            <strong>MILD PEMPHIGUS</strong><br>
+                            • PF: BSA <5%<br>
+                            • PV: BSA <5% + limited oral lesions not impairing food intake<br>
+                            • PDAI score ≤15
+                        </div>
+                        <div class="severity-box moderate">
+                            <strong>MODERATE PEMPHIGUS</strong><br>
+                            • Multiple mucosal involvement<br>
+                            • Severe oral lesions or dysphagia with weight loss<br>
+                            • Significant pain<br>
+                            • Skin lesions >5% BSA<br>
+                            • PDAI score >15 and ≤45
+                        </div>
+                        <div class="severity-box severe">
+                            <strong>SEVERE PEMPHIGUS</strong><br>
+                            • Extensive mucosal and cutaneous involvement<br>
+                            • Significant functional impairment<br>
+                            • Risk of complications<br>
+                            • PDAI score >45
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Assessment Tools</h3>
+                        <div class="algorithm-box">
+                            <strong>PDAI (Pemphigus Disease Area Index)</strong><br>
+                            • Validated scoring system<br>
+                            • Assesses skin and mucosal involvement<br>
+                            • Used for severity classification and monitoring
+                        </div>
+                        <div class="algorithm-box">
+                            <strong>ABSIS (Autoimmune Bullous Skin Intensity and Severity Score)</strong><br>
+                            • Alternative validated scoring system<br>
+                            • Comprehensive assessment tool<br>
+                            • Includes quality of life impact
+                        </div>
+                        <div class="algorithm-box">
+                            <strong>Quality of Life Assessment</strong><br>
+                            • DLQI (Dermatology Life Quality Index)<br>
+                            • ABQOL (Autoimmune Bullous Disease Quality of Life)<br>
+                            • TABQOL (Treatment of Autoimmune Bullous Disease Quality of Life)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Treatment Algorithms Tab -->
+            <div id="treatment" class="tab-content">
+                <div class="warning-box">
+                    <span class="warning-icon">⚠️</span>
+                    <div>
+                        <strong>Key Update:</strong> Rituximab is now recommended as first-line therapy for moderate and severe pemphigus, showing superior efficacy and safety compared to corticosteroids alone.
+                    </div>
+                </div>
+
+                <div class="section-grid">
+                    <div class="card">
+                        <h3>Mild Pemphigus Foliaceus</h3>
+                        <div class="treatment-step">1st Line Options:</div>
+                        <div class="algorithm-box">
+                            • <strong>Dapsone:</strong> 50-100 mg/day (up to 1.5 mg/kg) + topical corticosteroids<br>
+                            • <strong>Topical corticosteroids</strong> (class III-IV) alone for limited lesions<br>
+                            • <strong>Prednisone:</strong> 0.5-1.0 mg/kg/day<br>
+                            • <strong>Rituximab:</strong> 2 × 1g (2 weeks apart) ± topical/oral corticosteroids
+                        </div>
+                        <div class="alternative-step">2nd Line (if no response):</div>
+                        <div class="algorithm-box">
+                            • Add rituximab if initially treated with dapsone/topical<br>
+                            • Add prednisone 0.5-1.0 mg/kg/day + immunosuppressant<br>
+                            • Azathioprine (1-2.5 mg/kg/day) or MMF (2g/day)
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Mild Pemphigus Vulgaris</h3>
+                        <div class="treatment-step">1st Line Options:</div>
+                        <div class="algorithm-box">
+                            • <strong>Prednisone:</strong> 0.5-1.0 mg/kg/day ± immunosuppressant<br>
+                            • <strong>Rituximab:</strong> 2 × 1g (2 weeks apart) ± prednisone 0.5 mg/kg/day<br>
+                            • Rapid corticosteroid taper to stop after 3-4 months if using rituximab
+                        </div>
+                        <div class="alternative-step">2nd Line:</div>
+                        <div class="algorithm-box">
+                            • Add rituximab if prednisone alone insufficient<br>
+                            • Increase prednisone dose up to 1 mg/kg/day if using rituximab
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Moderate to Severe Pemphigus</h3>
+                        <div class="treatment-step">1st Line (Preferred):</div>
+                        <div class="algorithm-box">
+                            <strong>Rituximab + Prednisone:</strong><br>
+                            • Rituximab: 2 × 1g (2 weeks apart)<br>
+                            • Prednisone: 1 mg/kg/day<br>
+                            • Progressive tapering to stop corticosteroids after 6 months
+                        </div>
+                        <div class="alternative-step">Alternative (if rituximab contraindicated):</div>
+                        <div class="algorithm-box">
+                            • <strong>Prednisone:</strong> 1-1.5 mg/kg/day<br>
+                            • Plus immunosuppressant:<br>
+                            &nbsp;&nbsp;- Azathioprine (1-2.5 mg/kg/day) or<br>
+                            &nbsp;&nbsp;- MMF (2g/day) or MPA (1440 mg/day)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Rituximab Maintenance Protocol</h3>
+                    <table class="dosage-table">
+                        <thead>
+                            <tr>
+                                <th>Time Point</th>
+                                <th>Dose</th>
+                                <th>Indication</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Month 6</td>
+                                <td>500mg or 1g</td>
+                                <td>Complete remission + severe disease or high anti-Dsg antibodies at Month 3</td>
+                            </tr>
+                            <tr>
+                                <td>Month 6</td>
+                                <td>2g (2 × 1g)</td>
+                                <td>No complete remission at Month 6</td>
+                            </tr>
+                            <tr>
+                                <td>Month 12 & 18</td>
+                                <td>500mg each</td>
+                                <td>Complete remission, especially if anti-Dsg antibodies still positive</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Medications Tab -->
+            <div id="medications" class="tab-content">
+                <div class="section-grid">
+                    <div class="card">
+                        <h3>First-Line Medications</h3>
+                        <table class="dosage-table">
+                            <thead>
+                                <tr>
+                                    <th>Medication</th>
+                                    <th>Dosage</th>
+                                    <th>Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Rituximab</strong></td>
+                                    <td>1g IV × 2 (2 weeks apart)</td>
+                                    <td>First-line for moderate/severe. Monitor for infections</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Prednisone</strong></td>
+                                    <td>0.5-1.5 mg/kg/day</td>
+                                    <td>Rapid taper if combined with rituximab</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Dapsone</strong></td>
+                                    <td>50-100 mg/day (up to 1.5 mg/kg)</td>
+                                    <td>For mild PF. Check G6PD before starting</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="card">
+                        <h3>Immunosuppressants</h3>
+                        <table class="dosage-table">
+                            <thead>
+                                <tr>
+                                    <th>Medication</th>
+                                    <th>Dosage</th>
+                                    <th>Monitoring</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Azathioprine</strong></td>
+                                    <td>1-2.5 mg/kg/day</td>
+                                    <td>Check TPMT activity. CBC, LFTs</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Mycophenolate Mofetil</strong></td>
+                                    <td>2g/day</td>
+                                    <td>CBC, LFTs. GI side effects common</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Mycophenolic Acid</strong></td>
+                                    <td>1440 mg/day</td>
+                                    <td>Better GI tolerance than MMF</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="warning-box">
+                            <span class="warning-icon">⚠️</span>
+                            <div>Methotrexate and cyclosporine are <strong>NOT recommended</strong> for pemphigus treatment.</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Refractory Disease Options</h3>
+                        <div class="algorithm-box">
+                            <strong>IVIG (Intravenous Immunoglobulins)</strong><br>
+                            • Dose: 2g/kg/cycle over 2-5 days every 4 weeks<br>
+                            • Contraindication: Complete IgA deficiency<br>
+                            • Side effects: Headache, aseptic meningitis
+                        </div>
+                        <div class="algorithm-box">
+                            <strong>IV Corticosteroid Pulses</strong><br>
+                            • Methylprednisolone: 0.5-1g/day × 3 days<br>
+                            • Dexamethasone: 100mg/day × 3 days<br>
+                            • Intervals: 3-4 weeks initially
+                        </div>
+                        <div class="algorithm-box">
+                            <strong>Immunoadsorption</strong><br>
+                            • Minimum 2 cycles over 3-4 days<br>
+                            • Performed 4 weeks apart<br>
+                            • Contraindications: Severe infections, cardiovascular disease
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monitoring Tab -->
+            <div id="monitoring" class="tab-content">
+                <div class="monitoring-schedule">
+                    <h3>Follow-up Schedule</h3>
+                    <div class="flow-chart">
+                        <div class="flow-step">
+                            <strong>Until Disease Control</strong><br>
+                            Every 2-4 weeks
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <strong>Until Corticosteroid Discontinuation</strong><br>
+                            Every 4-8 weeks
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <strong>Until Complete Remission</strong><br>
+                            Every 8-16 weeks
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-grid">
+                    <div class="card">
+                        <h3>Clinical Monitoring</h3>
+                        <div class="algorithm-box">
+                            <strong>At Each Visit Assess:</strong><br>
+                            • Disease activity (mucosal, cutaneous lesions)<br>
+                            • Treatment side effects<br>
+                            • PDAI or ABSIS score<br>
+                            • Quality of life impact<br>
+                            • Functional impairment
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Laboratory Monitoring</h3>
+                        <table class="dosage-table">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Frequency</th>
+                                    <th>Purpose</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Anti-Dsg1/3 ELISA</td>
+                                    <td>Baseline, Month 3, then every 3-6 months</td>
+                                    <td>Disease activity, relapse prediction</td>
+                                </tr>
+                                <tr>
+                                    <td>CBC</td>
+                                    <td>Monthly initially, then every 3 months</td>
+                                    <td>Immunosuppressant toxicity</td>
+                                </tr>
+                                <tr>
+                                    <td>LFTs</td>
+                                    <td>Monthly initially, then every 3 months</td>
+                                    <td>Drug hepatotoxicity</td>
+                                </tr>
+                                <tr>
+                                    <td>Creatinine</td>
+                                    <td>Every 3-6 months</td>
+                                    <td>Renal function</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="card">
+                        <h3>Corticosteroid Tapering Schedule</h3>
+                        <div class="algorithm-box">
+                            <strong>With Rituximab (Rapid Taper):</strong>
+                            <table class="dosage-table">
+                                <thead>
+                                    <tr>
+                                        <th>Month</th>
+                                        <th>Mild Pemphigus</th>
+                                        <th>Moderate/Severe</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>1</td><td>0.5 mg/kg</td><td>1 mg/kg</td></tr>
+                                    <tr><td>2</td><td>0.3 mg/kg</td><td>0.75 mg/kg</td></tr>
+                                    <tr><td>3</td><td>0.2 mg/kg</td><td>0.5 mg/kg</td></tr>
+                                    <tr><td>4</td><td>0.1 mg/kg</td><td>0.3 mg/kg</td></tr>
+                                    <tr><td>5</td><td>Stop</td><td>0.2 mg/kg</td></tr>
+                                    <tr><td>6</td><td>-</td><td>0.1 mg/kg</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="algorithm-box">
+                            <strong>Without Rituximab:</strong><br>
+                            • Decrease by 10-25% every 2-3 weeks until 15-25 mg/day<br>
+                            • Then slower taper (1mg every 3-4 weeks or 5mg steps)<br>
+                            • Consider maintenance 3-6 mg/day if high anti-Dsg levels
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Relapse Management</h3>
+                    <div class="algorithm-box">
+                        <strong>Initially Treated with Rituximab + Prednisone:</strong><br>
+                        • Relapse during months 0-4: Re-increase oral corticosteroids<br>
+                        • Relapse during months 4-6: Additional 2g rituximab cycle<br>
+                        • Relapse after month 6: Expert consultation recommended
+                    </div>
+                    <div class="algorithm-box">
+                        <strong>Not Initially Treated with Rituximab:</strong><br>
+                        • During corticosteroid taper: Add rituximab (2 × 1g)<br>
+                        • If rituximab contraindicated: Re-increase corticosteroids + add immunosuppressant
+                    </div>
+                </div>
+            </div>
+
+            <!-- Supportive Care Tab -->
+            <div id="support" class="tab-content">
+                <div class="section-grid">
+                    <div class="card">
+                        <h3>Local/Topical Care</h3>
+                        <div class="algorithm-box">
+                            <strong>Skin Care:</strong><br>
+                            • Low-adhesive wound dressings for erosions<br>
+                            • Local emollients and compresses<br>
+                            • Antiseptic baths (chlorhexidine) for extensive lesions<br>
+                            • Super-potent topical corticosteroids for isolated lesions
+                        </div>
+                        <div class="algorithm-box">
+                            <strong>Oral Care:</strong><br>
+                            • Triamcinolone acetonide gel for oral erosions<br>
+                            • Local anesthetic gels for mucosal surfaces<br>
+                            • Proper dental hygiene<br>
+                            • Avoid extensive dental surgery until healing
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Symptom Management</h3>
+                        <div class="algorithm-box">
+                            <strong>Pain Control:</strong><br>
+                            • Paracetamol, metamizol<br>
+                            • Opioids if required<br>
+                            • Local anesthetics for mucosal pain
+                        </div>
+                        <div class="algorithm-box">
+                            <strong>Nutritional Support:</strong><br>
+                            • Dietician consultation if malnutrition<br>
+                            • Special diet for severe oral involvement<br>
+                            • Monitor weight loss and dysphagia
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Corticosteroid Side Effect Prevention</h3>
+                        <table class="dosage-table">
+                            <thead>
+                                <tr>
+                                    <th>Complication</th>
+                                    <th>Prevention</th>
+                                    <th>Monitoring</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Osteoporosis</td>
+                                    <td>Vitamin D + Calcium, Bisphosphonates (high risk)</td>
+                                    <td>Baseline and annual DEXA</td>
+                                </tr>
+                                <tr>
+                                    <td>GI Ulcers</td>
+                                    <td>H2 blockers or PPIs (if risk factors)</td>
+                                    <td>GI symptoms</td>
+                                </tr>
+                                <tr>
+                                    <td>Infections</td>
+                                    <td>Vaccinations (avoid live vaccines)</td>
+                                    <td>Regular infection screening</td>
+                                </tr>
+                                <tr>
+                                    <td>Diabetes</td>
+                                    <td>Diet, exercise counseling</td>
+                                    <td>Regular glucose monitoring</td>
+                                </tr>
+                                <tr>
+                                    <td>Ophthalmologic</td>
+                                    <td>Regular eye exams</td>
+                                    <td>Glaucoma, cataract screening</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="card">
+                        <h3>Vaccination Guidelines</h3>
+                        <div class="algorithm-box">
+                            <strong>Recommended:</strong><br>
+                            • Seasonal influenza (annually)<br>
+                            • Pneumococcal (13-valent and 23-valent)<br>
+                            • Standard vaccinations (tetanus, diphtheria, pertussis, polio)
+                        </div>
+                        <div class="warning-box">
+                            <span class="warning-icon">⚠️</span>
+                            <div><strong>Contraindicated:</strong> Live vaccines (varicella, MMR, yellow fever) during immunosuppressive therapy</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Patient Education & Support</h3>
+                        <div class="key-points">
+                            <h4>Patient Information Should Include:</h4>
+                            <ul>
+                                <li>Disease course and prognosis</li>
+                                <li>Treatment options and expected outcomes</li>
+                                <li>Recognition of relapse signs</li>
+                                <li>Potential adverse effects of medications</li>
+                                <li>Importance of adherence to treatment</li>
+                                <li>Contact information for support groups</li>
+                                <li>When to seek urgent medical attention</li>
+                            </ul>
+                        </div>
+                        <div class="algorithm-box">
+                            <strong>Support Resources:</strong><br>
+                            • International Pemphigus and Pemphigoid Foundation<br>
+                            • National patient support groups<br>
+                            • EADV patient information materials<br>
+                            • Referral centre networks
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all nav tabs
+            const navTabs = document.querySelectorAll('.nav-tab');
+            navTabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked nav tab
+            event.target.classList.add('active');
+        }
+
+        // Add smooth scrolling and interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effects to cards
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+
+            // Add click-to-copy functionality for dosages
+            const dosageCells = document.querySelectorAll('.dosage-table td');
+            dosageCells.forEach(cell => {
+                cell.addEventListener('click', function() {
+                    if (this.textContent.includes('mg') || this.textContent.includes('g')) {
+                        navigator.clipboard.writeText(this.textContent);
+                        // Visual feedback
+                        const original = this.style.backgroundColor;
+                        this.style.backgroundColor = '#28a745';
+                        this.style.color = 'white';
+                        setTimeout(() => {
+                            this.style.backgroundColor = original;
+                            this.style.color = '';
+                        }, 500);
+                    }
+                });
+            });
+        });
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.altKey) {
+                const tabs = ['overview', 'diagnosis', 'severity', 'treatment', 'medications', 'monitoring', 'support'];
+                const currentTab = document.querySelector('.tab-content.active').id;
+                const currentIndex = tabs.indexOf(currentTab);
+                
+                if (e.key === 'ArrowLeft' && currentIndex > 0) {
+                    showTab(tabs[currentIndex - 1]);
+                    document.querySelector(`.nav-tab:nth-child(${currentIndex})`).classList.add('active');
+                } else if (e.key === 'ArrowRight' && currentIndex < tabs.length - 1) {
+                    showTab(tabs[currentIndex + 1]);
+                    document.querySelector(`.nav-tab:nth-child(${currentIndex + 2})`).classList.add('active');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
